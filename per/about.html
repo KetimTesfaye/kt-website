@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>About Us — Kቲ perfume</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="navbar glass container">
+    <a href="index.html" class="brand-name" style="font-size: 54px; font-weight: 800;">Kቲ Perfume</a>
+    
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <nav class="nav-links" id="nav-menu">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="scents.html" class="nav-link">Scent Room</a>
+      <a href="index.html#pricing" class="nav-link">Pricing</a>
+      <a href="index.html#faq" class="nav-link">FAQ</a>
+      <button id="themeBtn" class="theme-toggle">🌙</button>
+    </nav>
+  </header>
+
+  <main class="container" style="margin-top: 100px; padding-bottom: 100px;">
+    <section class="glass" style="padding: 60px; border-radius: 20px;">
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+        
+        <div class="about-text">
+          <h1 style="font-family:'Playfair Display'; font-size: 48px; margin-bottom: 20px; color: var(--brand-gold);">About Our House</h1>
+          <p style="color: var(--text-muted); font-size: 18px; line-height: 1.8; margin-bottom: 25px;">
+            Founded in 2025 in Addis Ababa, <strong>Kቲ perfume</strong> is where luxury becomes accessible. We specialize in high-quality, hand-blended fragrances that mirror the world’s most iconic designer brands. 
+          </p>
+          <p style="color: var(--text-muted); font-size: 16px; line-height: 1.8;">
+            At our boutique, we prioritize the art of the scent over the cost of the name tag. We believe that smelling premium shouldn't break the bank. Each bottle is a testament to our dedication to quality, longevity, and personal expression.
+          </p>
+          
+          <div style="margin-top: 40px;">
+            <a href="scents.html" class="btn btn-primary">Explore Our Scents</a>
+          </div>
+        </div>
+
+        <div class="about-features glass" style="padding: 40px; border-color: var(--brand-gold);">
+          <h3 style="color: var(--brand-gold); margin-top:0; margin-bottom: 20px; font-family:'Playfair Display'; font-size: 28px;">Our Craft</h3>
+          <ul style="color: white; line-height: 2.2; font-weight: 500; list-style: none; padding: 0;">
+            <li style="margin-bottom: 15px;">✨ <strong>Custom Scent Creation:</strong> We collaborate with you to mix a brand-new, unique fragrance designed around your personality.</li>
+            <li style="margin-bottom: 15px;">🏆 <strong>Premium "Inspired-By" Scents:</strong> Affordable, high-quality recreations of global favorites.</li>
+            <li style="margin-bottom: 15px;">♻️ <strong>Professional Refills:</strong> We refill your empty bottles with our premium blends to save you money and reduce waste.</li>
+            <li>🧤 <strong>Hand-Poured:</strong> No mass production. Each bottle is hand-poured and checked for quality in Addis Ababa.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer style="text-align: center; padding: 40px; color: var(--text-muted); font-size: 11px; border-top: 1px solid var(--glass-border);">
+    © 2026 Kt perfume — Create Your Own Essence — Addis Ababa, Ethiopia
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('nav-menu');
+      menu.classList.toggle('active');
+    }
+
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      themeBtn.textContent = document.body.classList.contains('light-mode') ? '☀️' : '🌙';
+    });
+  </script>
+</body>
+</html>

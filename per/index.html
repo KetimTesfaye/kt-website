@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kቲ perfume — Create Your Own Essence</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Header restored to original left-aligned layout */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .brand-name {
+      font-size: 54px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    /* Animation for Pricing Cards */
+    .pricing-card {
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .pricing-card:hover, .pricing-card:active {
+      transform: translateY(-15px) scale(1.03);
+      box-shadow: 0 20px 40px rgba(212, 175, 55, 0.25);
+      border-color: var(--brand-gold) !important;
+    }
+
+    /* WhatsApp Button: White Text and Emerald Glow on Hover */
+    .whatsapp-submit-btn {
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+      color: white !important; 
+      font-weight: 800;
+    }
+
+    .whatsapp-submit-btn:hover, .whatsapp-submit-btn:active {
+      transform: scale(1.05) translateY(-3px);
+      box-shadow: 0 12px 25px rgba(37, 211, 102, 0.5), 0 0 10px rgba(37, 211, 102, 0.2);
+      color: white !important; 
+      text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+    }
+
+    /* Branded Social Links with Shadows */
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .social-link {
+      display: inline-block;
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      font-weight: 800;
+      padding: 10px 25px;
+      border-radius: 50px;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .tiktok-btn:hover {
+      transform: scale(1.1) translateY(-5px);
+      color: #fff !important;
+      background: #000;
+      box-shadow: -3px -3px 0px #fe2c55, 3px 3px 0px #25f4ee;
+    }
+
+    .telegram-btn:hover {
+      transform: scale(1.1) translateY(-5px);
+      color: #fff !important;
+      background: #24A1DE;
+      box-shadow: 0 10px 20px rgba(36, 161, 222, 0.4);
+    }
+
+    /* Form Reveal logic */
+    #customScentContainer {
+      display: none;
+      margin-top: 15px;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar glass container">
+    <a href="index.html" class="brand-name">Kቲ Perfume</a>
+    
+    <div style="display: flex; align-items: center; gap: 20px;">
+      <nav class="nav-links" id="nav-menu">
+        <a href="scents.html" class="nav-link">Scent Room</a>
+        <a href="#pricing" class="nav-link">Pricing</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <button id="themeBtn" class="theme-toggle">🌙</button>
+      </nav>
+
+      <div class="menu-toggle" onclick="toggleMenu()" style="cursor: pointer;">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero container" style="display:flex; align-items:center; gap:50px; padding-top: 60px; padding-bottom: 60px;">
+      <div class="hero-left">
+        <h1 style="font-family:'Playfair Display'; font-size: 52px; line-height: 0.8;">
+          <span class="typewriter">
+            <span style="color: var(--brand-gold);">Create Your</span> 
+            <span style="color: white;">Own Essence</span>
+          </span>
+        </h1>
+        <h2 style="font-size: 2.3rem; color: var(--brand-gold); margin-bottom: 20px; font-weight: 500;">የራስዎን መዓዛ ይፍጠሩ</h2>
+        <p style="color: var(--text-muted); font-size: 18px; margin: 20px 0;">
+          Experience high-end luxury for less. We specialize in premium hand-blended fragrances, professional bottle refills, and bespoke scents mixed uniquely for you.
+        </p>
+        <div style="display:flex; gap:15px; margin-top:30px;">
+          <a href="scents.html" class="btn btn-primary">View Collection</a>
+          <a href="#order" class="btn btn-outline">Order via WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <img src="assets/kt.png" alt="Kt perfume Logo">
+      </div>
+    </section>
+
+    <section id="pricing" class="container" style="margin-top: 100px;">
+      <h2 style="text-align:center; margin-bottom: 40px;">Standard Pricing</h2>
+      <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+        <div class="glass pricing-card" style="padding:30px; text-align:center;">
+          <h3 style="font-family:'Playfair Display'">30ml Classic</h3>
+          <p class="price-large" style="font-size: 28px; color: var(--brand-gold); font-weight: 800;">1999 ETB</p>
+        </div>
+        <div class="glass pricing-card" style="padding:30px; text-align:center; border: 1px solid var(--brand-gold);">
+          <h3 style="font-family:'Playfair Display'">50ml Signature</h3>
+          <p class="price-large" style="font-size: 28px; color: var(--brand-gold); font-weight: 800;">4999 ETB</p>
+        </div>
+        <div class="glass pricing-card" style="padding:30px; text-align:center;">
+          <h3 style="font-family:'Playfair Display'">Gift Set</h3>
+          <p class="price-large" style="font-size: 28px; color: var(--brand-gold); font-weight: 800;">7500 ETB</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="order" class="container" style="text-align: center; margin-top: 100px;">
+      <h2 style="font-family:'Playfair Display'">Secure Your Scent</h2>
+      <form id="whatsappForm" class="order-form glass">
+        <div class="input-group">
+          <label>YOUR FULL NAME</label>
+          <input type="text" id="userName" class="form-input" placeholder="Full name" required>
+        </div>
+        
+        <div class="input-group">
+          <label>SELECT YOUR PERFUME</label>
+          <select id="userPerfume" class="form-input" onchange="toggleCustomInput(this.value)" style="background-color: var(--brand-navy-accent);">
+            <option value="Sauvage">Sauvage</option>
+            <option value="Blue D">Blue D</option>
+            <option value="Si">Si</option>
+            <option value="Agressive">Agressive</option>
+            <option value="Cool water">Cool water</option>
+            <option value="Eternity">Eternity</option>
+            <option value="Baccarat">Baccarat</option>
+            <option value="Creed Aventus">Creed Aventus</option>
+            <option value="Other">Other / Custom Signature Mix</option>
+          </select>
+        </div>
+
+        <div id="customScentContainer" class="input-group">
+          <label>TELL US WHAT YOU WANT</label>
+          <input type="text" id="customScentDetail" class="form-input" placeholder="Name or specific notes">
+        </div>
+
+        <button type="submit" class="btn btn-primary whatsapp-submit-btn" style="margin-top: 20px; width: 100%;">ORDER VIA WHATSAPP</button>
+      </form>
+
+      <div style="margin-top: 60px; padding-bottom: 60px;">
+        <h3>Follow Kቲ perfume</h3>
+        <div class="social-links">
+          <a href="https://www.tiktok.com/@rohi_scent" class="social-link tiktok-btn" target="_blank">TikTok</a>
+          <a href="https://t.me/ktperfume" class="social-link telegram-btn" target="_blank">Telegram</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="text-align: center; padding: 40px; color: var(--text-muted); font-size: 11px; border-top: 1px solid var(--glass-border);">
+    © 2026 Kt perfume — Create Your Own Essence — Addis Ababa, Ethiopia
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById('nav-menu');
+      menu.classList.toggle('active');
+    }
+
+    function toggleCustomInput(val) {
+      const container = document.getElementById('customScentContainer');
+      container.style.display = (val === "Other") ? "block" : "none";
+    }
+
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('light-mode');
+      themeBtn.textContent = document.body.classList.contains('light-mode') ? '☀️' : '🌙';
+    });
+
+    const WA_NUMBER = "+251989922984"; 
+    document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('userName').value;
+      const perfume = document.getElementById('userPerfume').value;
+      const customDetail = document.getElementById('customScentDetail').value;
+      
+      let finalScent = perfume;
+      if (perfume === "Other") {
+        finalScent = customDetail ? `Custom: ${customDetail}` : "Custom Request";
+      }
+
+      const fullMessage = `Hello Kt perfume! \n\nNew Order Request:\n- Name: ${name}\n- Scent: ${finalScent}\n\nSent from website.`;
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(fullMessage)}`, '_blank');
+    });
+  </script>
+</body>
+</html>
